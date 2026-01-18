@@ -1,0 +1,52 @@
+# InsForge Deployment Configuration
+# Promo Code: InsforgeXpechacks
+
+# Application Settings
+name = "cartsage-backend"
+type = "web"
+plan = "starter"
+
+# Build Configuration
+[build]
+dockerfile = "Dockerfile"
+
+# Environment Variables (set in InsForge dashboard)
+[env]
+PYTHONPATH = "/app"
+PORT = "8000"
+
+# Required secrets (configure in InsForge):
+# - SUPABASE_URL
+# - SUPABASE_SERVICE_ROLE_KEY  
+# - GEMINI_API_KEY
+# - SOLANA_DEVNET_URL
+
+# Health Check
+[healthcheck]
+path = "/health"
+interval = 30
+
+# Scaling
+[scaling]
+min_instances = 1
+max_instances = 3
+
+# Resources
+[resources]
+cpu = "0.5"
+memory = "512Mi"
+
+# Health Check
+[healthcheck]
+path = "/health"
+interval = 30
+
+# Scaling
+[scaling]
+min_instances = 1
+max_instances = 3
+
+# Resources
+[resources]
+cpu = "0.5"
+memory = "512Mi"
