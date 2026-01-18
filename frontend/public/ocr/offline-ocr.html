@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CartSage Offline OCR</title>
+  <link rel="stylesheet" href="/ocr/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>CartSage – Offline OCR (Client‑side, no Internet)</h1>
+      <p class="muted">Supports images (JPG/PNG) and PDFs. Uses Tesseract.js + PDF.js locally.</p>
+    </header>
+
+    <section class="panel">
+      <div class="controls">
+        <label class="file">
+          <input id="file-input" type="file" accept="image/*,.pdf" />
+        </label>
+        <div class="row">
+          <label>
+            <span>Languages</span>
+            <select id="lang-select" multiple>
+              <option value="eng" selected>English (eng)</option>
+              <option value="hin">Hindi (hin)</option>
+            </select>
+          </label>
+          <label>
+            <span>Deskew</span>
+            <input id="deskew" type="checkbox" checked />
+          </label>
+          <label>
+            <span>Adaptive Threshold</span>
+            <input id="athresh" type="checkbox" checked />
+          </label>
+        </div>
+        <div class="actions">
+          <button id="btn-run" disabled>Run OCR</button>
+          <button id="btn-copy" disabled>Copy JSON</button>
+          <button id="btn-download" disabled>Download JSON</button>
+          <button id="btn-backend" title="Calls existing backend /api/v1/ocr">Send To Backend (Fallback)</button>
+        </div>
+      </div>
+
+      <div class="status" id="status">Idle</div>
+
+      <div class="preview">
+        <canvas id="canvas" class="canvas"></canvas>
+      </div>
+
+      <pre id="json" class="json"></pre>
+    </section>
+
+    <footer>
+      <p class="muted small">
+        Offline OCR uses local vendor assets. Run scripts/setup-offline-ocr.ps1 (Windows) to download
+        Tesseract core, worker and language data (eng, hin) and PDF.js into /frontend/public/vendor.
+      </p>
+    </footer>
+  </div>
+
+  <script src="/ocr/offline-ocr.js" defer></script>
+</body>
+</html>
